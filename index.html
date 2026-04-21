@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Piñata Shop - Lab 3</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Piñata Party</div>
+    <div class="menu">
+        <input type="text" id="searchInput" placeholder="Пошук...">
+        <button id="authBtn">Вхід</button>
+        <div class="cart-btn" id="cartOpenBtn" ondragover="allowDrop(event)" ondrop="drop(event)">
+            Кошик <span id="count">0</span>
+        </div>
+    </div>
+</header>
+
+
+<section class="news-box">
+    <h3>Новини магазину</h3>
+    <div id="newsArea"></div>
+    <button id="moreNewsBtn">Більше новин</button>
+</section>
+
+<div class="controls">
+    <button class="cat-filter" data-cat="all">Усі</button>
+    <button class="cat-filter" data-cat="kids">Дитячі</button>
+    <button class="cat-filter" data-cat="fruit">Фрукти</button>
+    <select id="sortPrice">
+        <option value="none">Сортувати за ціною</option>
+        <option value="up">Від дешевих</option>
+        <option value="down">Від дорогих</option>
+    </select>
+</div>
+
+<div id="gallery" class="container"></div>
+
+<div class="center">
+    <button id="moreItemsBtn">Показати більше</button>
+</div>
+
+<div id="cartSide" class="side-panel">
+    <h3>Мій кошик</h3>
+    <div id="cartList"></div>
+    <hr>
+    <div id="cartTotal" style="font-weight: bold; padding: 10px 0;">Загалом: 0 грн</div>
+    <button id="sendOrderBtn" style="width: 100%;">Відправити замовлення</button>
+    <button id="closeCartBtn">Закрити</button>
+</div>
+
+<section class="charts-section">
+    <h3>Аналітика товарів</h3>
+    <select id="chartType">
+        <option value="bar">Гістограма</option>
+        <option value="pie">Кругова діаграма</option>
+        <option value="line">Графік</option>
+    </select>
+    <div style="max-width: 600px; margin: auto;">
+        <canvas id="myChart"></canvas>
+    </div>
+</section>
+
+<div id="modalAds" class="modal">
+    <div class="modal-content">
+        <h2>Супер Акція!</h2>
+        <p>Зачекайте <span id="seconds">5</span> сек...</p>
+        <button id="closeAds" disabled>Закрити</button>
+    </div>
+</div>
+
+<button id="toTop">↑ Вгору</button>
+
+<script src="script.js"></script>
+</body>
+</html>
